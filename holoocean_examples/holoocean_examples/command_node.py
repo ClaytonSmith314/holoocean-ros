@@ -16,9 +16,11 @@ class CommandExample(Node):
 
         self.declare_parameter('random', False)
         self.declare_parameter('deep', False)
+        self.declare_parameter('agent_name', 'auv0')
 
         self.use_random = self.get_parameter('random').get_parameter_value().bool_value
         self.use_deep = self.get_parameter('deep').get_parameter_value().bool_value
+        self.agent_name = self.get_parameter('agent_name').get_parameter_value().string_value
 
         self.sequence_index = 0
 
@@ -85,7 +87,7 @@ class CommandExample(Node):
         base_msg = DesiredCommand()
         base_msg.header.stamp = self.sim_clock.now().to_msg()
         # TODO parameterize this as holoocean vehicle
-        base_msg.header.frame_id = 'auv0'
+        base_msg.header.frame_id = self.agent_name
 
         depth_msg = DesiredCommand()
         depth_msg.header = base_msg.header
